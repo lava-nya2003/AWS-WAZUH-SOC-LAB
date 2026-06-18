@@ -22,6 +22,14 @@ The environment was provisioned using an Ubuntu Server image on AWS EC2. During 
 
 Instead of tearing down the instance, I performed a **live infrastructure modification** within the AWS EBS console—dynamically scaling the storage allocation on-the-fly from an 8 GiB layout up to a **20 GiB gp3 volume** with optimized throughput without terminating the instance or incurring data state corruption.
 
+### 💽 Linux Filesystem Expansion Verification
+
+After increasing the volume block size in the AWS console, I executed partition manipulation tools within the terminal to extend the root partition mapping (`/dev/root`) live, instantly expanding the available filesystem allocation from 6.7G up to 19G without requiring a system reboot.
+
+<img width="1191" height="347" alt="Screenshot 2026-06-18 162817" src="https://github.com/user-attachments/assets/3f07e3a5-02dd-45cc-b1b3-9ee7bf2a7562" />
+
+
+(Terminal output demonstrating the successful use of growpart and resize2fs to expand the root filesystem live from 93% utilization down to a stable 34%)
 
 <img width="1917" height="821" alt="Screenshot 2026-06-18 124832" src="https://github.com/user-attachments/assets/1421c1fb-9588-4a77-9047-6a699646ef9e" />
 
@@ -43,10 +51,14 @@ During the initial deployment of the SIEM components, the installation process a
 
 
 
+
 (Terminal error showing the dpkg package manager failing to extract and configure dependencies due to an out-of-storage error.)
 
 
-Upon navigating to the initial web portal setup, a critical integration blockage was detected at the storage database index layer
+
+
+
+Upon navigating to the initial web portal setup, a critical integration blockage was detected at the storage database index layer.
 
 
 
